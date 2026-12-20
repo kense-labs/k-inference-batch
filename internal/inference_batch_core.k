@@ -1,4 +1,4 @@
-namespace core;
+namespace inference_batch_core;
 
 import std;
 

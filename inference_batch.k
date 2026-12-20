@@ -1,7 +1,7 @@
 namespace inference_batch;
 
 import std;
-import .internal.core;
+import .internal.inference_batch_core;
 
 struct BatchQueue {
     max_reqs:      i64 = 4,
@@ -28,7 +28,7 @@ fn enqueue(q: BatchQueue&, req_tokens: i64) -> EnqueueResult {
         return EnqueueResult { ok: false, rc: 1, .. };
     }
     if q.active_reqs >= q.max_reqs || q.active_tokens + req_tokens > q.max_tokens {
-        return EnqueueResult { ok: false, rc: 2, remaining_budget: core::remaining_tokens(q.max_tokens, q.active_tokens), .. };
+        return EnqueueResult { ok: false, rc: 2, remaining_budget: inference_batch_core::remaining_tokens(q.max_tokens, q.active_tokens), .. };
     }
     let slot = q.active_reqs;
     q.active_reqs += 1;
@@ -37,6 +37,6 @@ fn enqueue(q: BatchQueue&, req_tokens: i64) -> EnqueueResult {
         ok:               true,
         rc:               0,
         slot:             slot,
-        remaining_budget: core::remaining_tokens(q.max_tokens, q.active_tokens),
+        remaining_budget: inference_batch_core::remaining_tokens(q.max_tokens, q.active_tokens),
     };
 }
