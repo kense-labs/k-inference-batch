@@ -1,0 +1,8 @@
+{
+  "scope": "连续动态批处理（Continuous Batching）入队调度器，强制单批请求数与总令牌预算双重上限。",
+  "domain": "当前批内请求数、已占令牌数与新请求令牌数共 24 组状态，绝不超预算入队。",
+  "mutant": [
+    "    if q.active_reqs >= q.max_reqs || q.active_tokens + req_tokens > q.max_tokens {",
+    "    if q.active_reqs >= q.max_reqs || q.active_tokens + req_tokens >= q.max_tokens {"
+  ]
+}
