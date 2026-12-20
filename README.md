@@ -1,6 +1,6 @@
 # k-inference-batch
 
-K1733 · 动态批处理 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1733 · 动态批处理 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 连续动态批处理（Continuous Batching）入队调度器，强制单批请求数与总令牌预算双重上限。
 
@@ -11,7 +11,7 @@ K1733 · 动态批处理 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import inference_batch;`：
 
 ```sh
-k add kense-labs/k-inference-batch --version "^0.1.0"
+k add kense-labs/k-inference-batch --version "^0.1.1"
 k lock
 k audit
 ```
