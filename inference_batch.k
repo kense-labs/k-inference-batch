@@ -17,13 +17,13 @@ struct EnqueueResult {
     remaining_budget: i64  = 0,
 }
 
-fn batch_diagnostic(rc: i64) -> const u8[:] {
+inline fn batch_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid request token count or queue config"; }
     return "batch slot or token budget exhausted";
 }
 
-fn enqueue(q: BatchQueue&, req_tokens: i64) -> EnqueueResult {
+inline fn enqueue(q: BatchQueue&, req_tokens: i64) -> EnqueueResult {
     if req_tokens < 1 || q.max_reqs < 1 || q.max_tokens < 1 {
         return EnqueueResult { ok: false, rc: 1, .. };
     }
